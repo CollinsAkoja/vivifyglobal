@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivify Global Travels — Premium International Travel Agency</title>
+<meta name="description" content="Vivify Global Travels designs personalised international and African journeys. Plan your trip with a dedicated travel specialist.">
+<meta property="og:title" content="Vivify Global Travels — The world is waiting">
+<meta property="og:description" content="Personalised international and African travel, planned by people who care about the details.">
+<meta name="theme-color" content="#101C2C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TravelAgency","name":"Vivify Global Travels","description":"Personalised international and African travel planning."}
+</script>
+<style>
+:root{
+  --ink:#101C2C; --ivory:#F7F5EF; --white:#FFFFFF; --orange:#F47738; --sand:#D9C6A5;
+  --line:rgba(16,28,44,.18); --line-inv:rgba(247,245,239,.25);
+  --serif:"Playfair Display",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --gutter:clamp(20px,4vw,56px); --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--ivory);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--orange);color:var(--ink);padding:10px 16px;z-index:200}
+.skip:focus{left:8px}
+.wrap{padding-inline:var(--gutter);max-width:1680px;margin-inline:auto}
+.label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.display{font-family:var(--serif);font-weight:400;line-height:.95;letter-spacing:-.02em}
+.display em{font-style:italic;color:var(--orange)}
+.rule{border:0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:1em 1.6em;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border:1px solid currentColor;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.btn .arr{transition:transform .35s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.btn--fill{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn--fill:hover{background:var(--ivory);border-color:var(--ivory)}
+.btn--ghost:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.btn--dark{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.btn--dark:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.link{display:inline-flex;gap:.5em;align-items:center;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor;padding-bottom:3px}
+.link:hover{color:var(--orange)}
+
+/* image slots with fallback */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--sand),#b9a27a)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ph.noimg img{display:none}
+.ph.noimg::after{content:attr(data-alt) " — image placeholder";position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:100;color:var(--ivory);transition:background .4s var(--ease),color .4s,padding .4s,transform .4s var(--ease)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;padding:26px var(--gutter);transition:padding .4s var(--ease);max-width:1680px;margin:auto}
+.nav.solid{background:var(--ivory);color:var(--ink);border-bottom:1px solid var(--line)}
+.nav.solid .nav__in{padding-block:14px}
+.logo{font-family:var(--serif);font-size:1.45rem;letter-spacing:.02em;font-weight:500}
+.logo b{color:var(--orange);font-weight:500}
+.menu{display:flex;gap:clamp(18px,2.4vw,38px);align-items:center;list-style:none}
+.menu a.nl{position:relative;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 0}
+.menu a.nl::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.menu a.nl:hover::after,.menu a.nl.on::after{transform:scaleX(1);transform-origin:left}
+.nav .btn{padding:.8em 1.2em}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:26px}
+.burger[aria-expanded=true] i:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){top:21px;transform:rotate(-45deg)}
+.drawer{position:fixed;inset:0;background:var(--ink);color:var(--ivory);z-index:90;display:flex;flex-direction:column;justify-content:center;padding:100px var(--gutter) 40px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .7s var(--ease),visibility 0s .7s}
+.drawer.open{clip-path:inset(0);visibility:visible;transition:clip-path .7s var(--ease)}
+.drawer a.big{display:block;font-family:var(--serif);font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.15;padding:.18em 0;border-bottom:1px solid var(--line-inv)}
+.drawer .btn{margin-top:32px;align-self:flex-start}
+@media(max-width:960px){.menu{display:none}.burger{display:block}.nav .btn.top{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;color:var(--ivory);display:flex;align-items:flex-end;background:var(--ink);overflow:hidden}
+.hero .ph{position:absolute;inset:-6% 0 0 0;background:linear-gradient(160deg,#1c3350,#101C2C)}
+.hero .ph img{filter:saturate(.95)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,28,44,.55) 0%,rgba(16,28,44,.1) 40%,rgba(16,28,44,.78) 100%)}
+.hero__in{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(3.2rem,13.5vw,12.5rem);max-width:12ch}
+.hero__row{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:clamp(28px,4vw,56px);padding-top:28px;border-top:1px solid var(--line-inv)}
+.hero p{max-width:46ch;font-size:clamp(1rem,1.3vw,1.15rem);opacity:.92}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.scroll{position:absolute;z-index:2;right:var(--gutter);top:50%;writing-mode:vertical-rl;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:14px}
+.scroll::after{content:"";width:1px;height:70px;background:var(--ivory);transform-origin:top;animation:drop 2.2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media(max-width:860px){.hero__row{grid-template-columns:1fr}.scroll{display:none}}
+@media(max-width:600px){.hero{min-height:85svh}.hero__in>br{display:none}}
+
+/* intro strip */
+.strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.strip div{padding:28px 0 28px 22px;border-left:1px solid var(--line)}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip strong{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:400;line-height:1.1;margin-bottom:6px}
+.strip span{font-size:.85rem;opacity:.75}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr}.strip div:nth-child(3){border-left:0;padding-left:0}.strip div{border-top:1px solid var(--line)}.strip div:nth-child(-n+2){border-top:0}}
+
+section{padding-block:clamp(72px,11vw,170px)}
+.sec-head{display:grid;grid-template-columns:1fr 2fr;gap:40px;margin-bottom:clamp(40px,6vw,88px);align-items:end}
+.sec-head h2{font-size:clamp(2.6rem,7.4vw,7rem)}
+.sec-head .label{align-self:start;padding-top:14px;border-top:1px solid var(--ink);display:flex;gap:12px}
+@media(max-width:860px){.sec-head{grid-template-columns:1fr;gap:18px}}
+
+/* destinations */
+.tools{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:34px;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.search{display:flex;align-items:center;gap:12px;flex:1 1 280px;max-width:460px}
+.search input{width:100%;background:none;border:0;font:inherit;font-size:1.05rem;padding:8px 0;outline:0}
+.search:focus-within{box-shadow:0 1px 0 var(--orange)}
+.count{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.dgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(14px,2vw,28px);align-items:start}
+.dcard{display:block;position:relative}
+.dcard .ph{aspect-ratio:var(--ar,4/5)}
+.dcard:hover .ph img{transform:scale(1.07)}
+.dcard .meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.dcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,2.4vw,2.4rem);line-height:1}
+.dcard p{font-size:.92rem;opacity:.78;margin-top:8px;max-width:42ch}
+.dcard .go{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.dcard .go::after{content:" →";display:inline-block;transition:transform .35s var(--ease)}
+.dcard:hover .go::after{transform:translateX(5px)}
+.dcard .num{position:absolute;top:14px;left:16px;z-index:2;color:var(--ivory);font-size:.72rem;letter-spacing:.2em;mix-blend-mode:normal;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.c1{grid-column:1/span 7}.c2{grid-column:9/span 4;margin-top:12vw}
+.c3{grid-column:2/span 4}.c4{grid-column:7/span 6;--ar:5/4}
+.c5{grid-column:1/span 5;--ar:1/1}.c6{grid-column:7/span 3;margin-top:6vw}.c6 .ph{--ar:3/4}
+.c7{grid-column:10/span 3;--ar:3/4}
+.c8{grid-column:3/span 8;--ar:16/9}
+.dcard[hidden]{display:none}
+.empty{padding:60px 0;font-family:var(--serif);font-size:1.8rem}
+@media(max-width:760px){.dgrid{grid-template-columns:1fr 1fr}.dcard{grid-column:auto!important;margin-top:0!important}.dcard:nth-child(3n+1){grid-column:1/-1!important}.dcard .ph{aspect-ratio:4/5!important}.dcard:nth-child(3n+1) .ph{aspect-ratio:4/3!important}.dcard p{display:none}.dcard .meta{flex-direction:column;gap:4px}}
+
+/* experiences */
+.dark{background:var(--ink);color:var(--ivory)}
+.dark .rule{border-color:var(--line-inv)}
+.xp{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,110px);align-items:start}
+.xp ol{list-style:none;border-top:1px solid var(--line-inv)}
+.xp li{border-bottom:1px solid var(--line-inv)}
+.xp button{width:100%;text-align:left;display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:baseline;padding:clamp(18px,2.4vw,30px) 0;transition:padding-left .45s var(--ease),color .3s}
+.xp button .n{font-size:.75rem;letter-spacing:.2em;opacity:.6}
+.xp button .t{font-family:var(--serif);font-size:clamp(1.7rem,3.8vw,3.4rem);line-height:1.05}
+.xp button .plus{font-size:1.4rem;transition:transform .4s var(--ease)}
+.xp li.on button,.xp button:hover{padding-left:14px;color:var(--orange)}
+.xp li.on .plus{transform:rotate(45deg)}
+.xp .desc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.xp li.on .desc{grid-template-rows:1fr}
+.xp .desc>div{overflow:hidden}
+.xp .desc p{padding:0 0 26px 68px;max-width:52ch;opacity:.85}
+.xp__img{position:sticky;top:110px}
+.xp__img .ph{aspect-ratio:4/5}
+.xp__img .ph img{position:absolute;inset:0;opacity:0;transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
+.xp__img .ph img.on{opacity:1}
+.xp__cap{display:flex;justify-content:space-between;margin-top:12px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+@media(max-width:900px){.xp{grid-template-columns:1fr}.xp__img{position:relative;top:0;order:-1}.xp__img .ph{aspect-ratio:4/3}.xp .desc p{padding-left:0}}
+
+/* packages */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.chip{padding:.7em 1.2em;border:1px solid var(--ink);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;transition:background .3s,color .3s}
+.chip:hover{background:var(--sand)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--ivory)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,36px)}
+.pcard{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line)}
+.pcard .ph{aspect-ratio:4/3}
+.pcard:hover .ph img{transform:scale(1.06)}
+.pcard .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+.pcard .top{display:flex;justify-content:space-between;gap:10px}
+.demo{display:inline-block;background:var(--sand);padding:.25em .6em;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.pcard h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.1}
+.facts{display:flex;gap:18px;font-size:.82rem;border-block:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.facts b{font-weight:600}
+.pcard ul{list-style:none;font-size:.86rem;opacity:.85;display:grid;gap:4px}
+.pcard li::before{content:"— ";color:var(--orange)}
+.pcard .act{display:flex;gap:10px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.pcard .btn{padding:.8em 1.1em;font-size:.68rem}
+.pcard[hidden]{display:none}
+@media(max-width:1000px){.pgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.pgrid{grid-template-columns:1fr}}
+.note{margin-top:30px;font-size:.82rem;opacity:.7;max-width:70ch}
+
+/* why */
+.why{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px)}
+.why .ph{aspect-ratio:3/4;position:sticky;top:100px}
+.why ul{list-style:none;border-top:1px solid var(--ink)}
+.why li{display:grid;grid-template-columns:70px 1fr;padding:clamp(22px,3vw,38px) 0;border-bottom:1px solid var(--line)}
+.why li span{font-size:.75rem;letter-spacing:.2em;padding-top:.6em}
+.why h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,2.8vw,2.5rem);line-height:1.1;margin-bottom:8px}
+.why p{opacity:.8;max-width:52ch}
+@media(max-width:860px){.why{grid-template-columns:1fr}.why .ph{position:relative;top:0;aspect-ratio:4/3}}
+
+/* journal */
+.jgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(18px,2.4vw,36px)}
+.jcard .ph{aspect-ratio:4/3}
+.jcard:first-child{grid-row:span 2}
+.jmore{grid-column:2/-1}
+.jcard:first-child .ph{aspect-ratio:4/5}
+.jcard:hover .ph img{transform:scale(1.06)}
+.jcard .cat{margin:16px 0 8px;color:var(--orange)}
+.jcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.3rem,2vw,1.9rem);line-height:1.15;margin-bottom:12px}
+.jcard:first-child h3{font-size:clamp(1.8rem,3vw,2.8rem)}
+.journal-dlg{width:min(920px,94vw)}
+.journal-dlg .dlg{position:relative}
+.journal-dlg h2{padding-right:30px}
+.journal-detail__image{aspect-ratio:16/9;margin:22px 0}
+.journal-detail__body{font-size:1.02rem;line-height:1.85;max-width:68ch}
+.journal-detail__body p+p{margin-top:16px}
+@media(max-width:900px){.jgrid{grid-template-columns:1fr 1fr}.jmore{grid-column:1/-1}.jcard:first-child{grid-column:1/-1;grid-row:auto}.jcard:first-child .ph{aspect-ratio:16/10}}
+@media(max-width:560px){.jgrid{grid-template-columns:1fr}}
+
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+.tcard{padding:34px 30px 34px 0;border-right:1px solid var(--line)}
+.tcard+.tcard{padding-left:30px}
+.tcard:last-child{border-right:0}
+.tcard blockquote{font-family:var(--serif);font-size:clamp(1.25rem,1.9vw,1.7rem);line-height:1.3;margin:16px 0 26px;font-style:italic;opacity:.55}
+.tcard dl{display:grid;gap:2px;font-size:.84rem}
+.tcard dt{font-weight:600}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}.tcard,.tcard+.tcard{padding:28px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
+/* final cta */
+.final{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;color:var(--ivory);padding:120px var(--gutter);overflow:hidden;background:var(--ink)}
+.final .ph{position:absolute;inset:0;z-index:0}
+.final .ph img{filter:brightness(1.2)}
+.final::before{content:"";position:absolute;inset:0;background:rgba(16,28,44,.62);z-index:1}
+.final>div{position:relative;z-index:2;max-width:1100px}
+.final h2{font-size:clamp(2.8rem,9.5vw,9rem);margin-bottom:26px;color:var(--white);text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.final h2 em{color:var(--orange);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.final p{max-width:42ch;margin:0 auto 34px;font-size:1.1rem;opacity:.92}
+
+/* footer */
+footer{background:var(--ink);color:var(--ivory);padding:clamp(60px,8vw,110px) 0 28px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.5fr;gap:36px;padding-bottom:50px;border-bottom:1px solid var(--line-inv)}
+footer h4{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;opacity:.6;margin-bottom:18px}
+footer ul{list-style:none;display:grid;gap:10px;font-size:.92rem}
+footer a:hover{color:var(--orange)}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.social-placeholder{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line-inv);border-radius:50%;opacity:.82;transition:color .3s,border-color .3s,transform .3s}
+.social-placeholder:hover{color:var(--orange);border-color:var(--orange);transform:translateY(-2px)}
+.social-placeholder svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.social-placeholder .play{fill:currentColor;stroke:none}
+footer .logo{font-size:1.9rem;display:block;margin-bottom:14px}
+footer p.sm{font-size:.9rem;opacity:.75;max-width:34ch}
+.nl-form{display:flex;border-bottom:1px solid var(--ivory);margin-top:6px}
+.nl-form input{flex:1;background:none;border:0;color:inherit;font:inherit;padding:12px 0;outline:0;min-width:0}
+.nl-form input::placeholder{color:rgba(247,245,239,.5)}
+.nl-form button{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--orange)}
+.nl-form input:disabled,.nl-form button:disabled{opacity:.55;cursor:not-allowed}
+.nl-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.msg{font-size:.82rem;margin-top:10px;min-height:1.4em}
+.fbot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;font-size:.8rem;opacity:.7}
+.fbot nav{display:flex;gap:20px}
+.bigword{font-family:var(--serif);font-size:clamp(3rem,15.5vw,16rem);line-height:.8;letter-spacing:-.03em;text-align:center;opacity:.08;margin-top:40px;user-select:none;white-space:nowrap;overflow:hidden}
+@media(max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child,.fgrid>div:last-child{grid-column:1/-1}}
+
+/* dialog */
+dialog{border:0;background:var(--ivory);color:var(--ink);width:min(760px,94vw);max-height:92svh;padding:0;margin:auto;overflow:auto}
+dialog::backdrop{background:rgba(16,28,44,.72)}
+.dlg{padding:clamp(24px,4vw,48px)}
+.dlg h2{font-size:clamp(2rem,4.6vw,3.4rem);margin-bottom:8px}
+.dlg .x{position:absolute;right:14px;top:10px;font-size:1.8rem;width:44px;height:44px}
+.package-dlg{width:min(920px,94vw)}
+.package-dlg .dlg{position:relative}
+.package-dlg h2{padding-right:30px}
+.package-detail__image{aspect-ratio:16/7;margin:22px 0}
+.package-detail__image img{object-fit:cover}
+.package-detail__facts{display:flex;gap:12px 24px;flex-wrap:wrap;border-block:1px solid var(--line);padding:12px 0;font-size:.86rem}
+.package-detail__columns{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(20px,4vw,42px);margin-top:24px}
+.package-detail__columns h3{font-family:var(--serif);font-size:1.55rem;font-weight:400;margin-bottom:10px}
+.package-detail__columns ul{list-style:none;font-size:.9rem}
+.package-detail__columns li{margin:8px 0}
+.package-detail__includes li::before{content:"— ";color:var(--orange)}
+.package-detail__itinerary{padding-left:0}
+.package-detail__actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.package-detail__note{font-size:.8rem;opacity:.72;margin-top:18px}
+@media(max-width:640px){.package-detail__columns{grid-template-columns:1fr}.package-detail__image{aspect-ratio:4/3}}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:26px}
+.fg .full{grid-column:1/-1}
+.fld label{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--ink);font:inherit;padding:10px 0;border-radius:0;outline:0;color:inherit}
+.fld textarea{min-height:84px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-bottom-color:var(--orange);box-shadow:0 1px 0 var(--orange)}
+.fld .err{color:#b3261e;font-size:.78rem;min-height:1.1em;margin-top:3px}
+.fld [aria-invalid=true]{border-bottom-color:#b3261e}
+.phone-input{display:grid;grid-template-columns:minmax(150px,.9fr) 1.4fr;gap:12px;align-items:end}
+.phone-input select{padding-right:8px}
+.phone-input input{min-width:0}
+.phone-input [aria-invalid=true]{border-bottom-color:#b3261e}
+@media(max-width:560px){.phone-input{grid-template-columns:1fr}}
+.status{margin-top:22px;padding:16px 18px;border:1px solid var(--ink);background:var(--white);font-size:.9rem}
+.status[hidden]{display:none}
+.status.warn{border-left:4px solid var(--orange)}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.mask{display:block;overflow:hidden;padding-bottom:.08em}
+.mask>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.in .mask>span,.mask.in>span{transform:none}
+.page-in{animation:pin .9s var(--ease) both}
+@keyframes pin{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .rv,.mask>span{opacity:1;transform:none}
+  .hero .ph{transform:none!important}
+}
+.noscript-note{padding:12px var(--gutter);background:var(--sand);font-size:.85rem}
+</style>
+</head>
+<body class="page-in">
+<a class="skip" href="#main">Skip to content</a>
+<noscript><p class="noscript-note">JavaScript powers the filters, menu and forms on this preview. Please enable it.</p></noscript>
+
+<header class="nav" id="nav">
+  <div class="nav__in">
+    <a class="logo" href="#top" aria-label="Vivify Global Travels, home">Vivify Global Travels<b>.</b></a>
+    <ul class="menu" id="menu">
+      <li><a class="nl on" href="#top">Home</a></li>
+      <li><a class="nl" href="#destinations">Destinations</a></li>
+      <li><a class="nl" href="#packages">Tours &amp; Packages</a></li>
+      <li><a class="nl" href="#services">Travel Services</a></li>
+      <li><a class="nl" href="#why">About Us</a></li>
+      <li><a class="nl" href="#contact">Contact</a></li>
+      <li><button class="btn btn--fill top" data-plan>Plan your trip <span class="arr">→</span></button></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a class="big" href="#top">Home</a>
+  <a class="big" href="#destinations">Destinations</a>
+  <a class="big" href="#packages">Tours &amp; Packages</a>
+  <a class="big" href="#services">Travel Services</a>
+  <a class="big" href="#why">About Us</a>
+  <a class="big" href="#contact">Contact</a>
+  <button class="btn btn--fill" data-plan>Plan your trip <span class="arr">→</span></button>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top" style="padding:0">
+  <div class="ph" id="heroPh" data-alt="Hero destination"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2200&q=75" alt="Turquoise sea and a white sand beach seen from above" fetchpriority="high"></div>
+  <div class="scroll">Scroll</div>
+  <div class="wrap hero__in">
+    <!-- <p class="label" style="margin-bottom:22px">Est. [YEAR] &nbsp;·&nbsp; [CITY, COUNTRY] &nbsp;·&nbsp; Worldwide</p> -->
+    <br><br>
+    <h1 class="display"><span class="mask"><span>The world</span></span><span class="mask" style="--d:.12s"><span>is <em>waiting.</em></span></span></h1>
+    <div class="hero__row">
+      <p>Discover extraordinary destinations, meaningful experiences and unforgettable journeys. Let us help you plan your next adventure.</p>
+      <div class="cta-row">
+        <a class="btn btn--fill" href="#destinations">Explore destinations <span class="arr">→</span></a>
+        <button class="btn btn--ghost" data-plan>Plan your journey <span class="arr">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="strip rv">
+    <div><strong>Personal</strong><span>One specialist from first call to return flight</span></div>
+    <div><strong>Considered</strong><span>Destinations we have vetted, not just listed</span></div>
+    <div><strong>Transparent</strong><span>Clear pricing and what is included</span></div>
+    <div><strong>Supported</strong><span>Reachable before, during and after your trip</span></div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<section id="destinations" aria-labelledby="dh">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><span>01</span><span>Destinations</span></p>
+      <h2 class="display rv" id="dh">Places worth <em>the journey.</em></h2>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="label" style="white-space:nowrap">Search</span>
+        <input id="dsearch" type="search" placeholder="Try “Paris”, “Africa”, “beach”…" autocomplete="off" aria-controls="dgrid"></label>
+      <span class="count" id="dcount" aria-live="polite"></span>
+    </div>
+    <div class="dgrid" id="dgrid"></div>
+    <p class="empty" id="dempty" hidden>No destinations match. Try another search, or <button class="link" data-plan>tell us where you want to go</button>.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section class="dark" id="experiences" aria-labelledby="xh">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><span>02</span><span>Signature experiences</span></p>
+      <h2 class="display rv" id="xh">Go beyond <em>the ordinary.</em></h2>
+    </div>
+    <div class="xp">
+      <ol id="xpList"></ol>
+      <div class="xp__img" aria-hidden="true">
+        <div class="ph" id="xpImgs" data-alt="Experience"></div>
+        <div class="xp__cap"><span id="xpCap">Luxury holidays</span><span>Preview imagery</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" aria-labelledby="ph">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><span>03</span><span>Tours &amp; packages</span></p>
+      <h2 class="display rv" id="ph">Journeys, <em>already shaped.</em></h2>
+    </div>
+    <div class="chips" role="group" aria-label="Filter packages" id="chips"></div>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="empty" id="pempty" hidden>No packages in this category yet.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" aria-labelledby="sh" style="padding-top:0">
+  <div class="wrap">
+    <hr class="rule">
+    <div class="sec-head" style="margin-top:clamp(50px,7vw,100px)">
+      <p class="label rv"><span>04</span><span>Travel services</span></p>
+      <h2 class="display rv" id="sh">Everything <em>around</em> the trip.</h2>
+    </div>
+    <div class="why" style="grid-template-columns:1fr">
+      <ul id="svcList"></ul>
+    </div>
+    <p class="note">Visa assistance means help with documents and appointments. Visa decisions are made solely by the relevant embassy or authority, and we cannot guarantee any outcome.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="dark" id="why" aria-labelledby="wh">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><span>05</span><span>Why travel with us</span></p>
+      <h2 class="display rv" id="wh">Planned by people <em>who listen.</em></h2>
+    </div>
+    <div class="why">
+      <div class="ph" data-alt="Travel specialist"><img loading="lazy" src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=75" alt="Traveller studying a map beside a suitcase"></div>
+      <ul>
+        <li class="rv"><span>01</span><div><h3>Personalised planning</h3><p>Your pace, your budget, your people. Every itinerary starts from a conversation, not a template.</p></div></li>
+        <li class="rv"><span>02</span><div><h3>Carefully chosen destinations</h3><p>We recommend places we would send our own families, and tell you honestly when a place is not right for you.</p></div></li>
+        <li class="rv"><span>03</span><div><h3>Professional assistance</h3><p>Flights, hotels, transfers and documents handled by one team, so nothing falls between suppliers.</p></div></li>
+        <li class="rv"><span>04</span><div><h3>Transparent pricing</h3><p>Written quotes that show what is included and what is not. No surprises at the airport.</p></div></li>
+        <li class="rv"><span>05</span><div><h3>Dedicated support</h3><p>A named contact you can reach by WhatsApp or phone before, during and after travel.</p></div></li>
+        <li class="rv"><span>06</span><div><h3>Memorable experiences</h3><p>The small decisions, such as the right room, the right hour, the right guide, are what people remember.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+<section id="journal" aria-labelledby="jh">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><span>06</span><span>Travel journal</span></p>
+      <h2 class="display rv" id="jh">Stories &amp; <em>field notes.</em></h2>
+    </div>
+    <div class="jgrid" id="jgrid"></div>
+    <p class="note">Article titles are sample headings. Full articles with SEO URLs belong to the next build phase.</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section style="padding-top:0" id="voices" aria-labelledby="th">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="label rv"><span>07</span><span>Traveller voices</span></p>
+      <h2 class="display rv" id="th">In their <em>own words.</em></h2>
+    </div>
+    <div class="tgrid">
+      <article class="tcard rv"><span class="demo">Traveller</span><blockquote>“Real traveller testimonial goes here, supplied by a customer who has agreed to be quoted.”</blockquote><dl><dt>Collins Akoja</dt><dd>Dubai · January 2023</dd></dl></article>
+      <article class="tcard rv" style="--d:.1s"><span class="demo">Traveller</span><blockquote>“Another verified experience, with the customer’s permission, will replace this text.”</blockquote><dl><dt>Ada Okafor</dt><dd>Dubai, UAE · March 2026</dd></dl></article>
+      <article class="tcard rv" style="--d:.2s"><span class="demo">Traveller</span><blockquote>“No invented reviews will ever be published here. Add genuine feedback as it arrives.”</blockquote><dl><dt>Tunde Adebayo</dt><dd>Zanzibar, Tanzania · November 2025</dd></dl></article>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contact" style="padding-block:120px">
+  <div class="ph" data-alt="Destination landscape"><img loading="lazy" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=2200&q=75" alt="A winding road through a mountain landscape at sunrise"></div>
+  <div>
+    <!-- <p class="label" style="margin-bottom:20px">Contact</p> -->
+    <h2 class="display">Your next adventure <em>starts here.</em></h2>
+    <p>Tell us where you want to go. We’ll help you make the journey happen.</p>
+    <div class="cta-row" style="justify-content:center">
+      <button class="btn btn--fill" data-plan>Plan your trip <span class="arr">→</span></button>
+      <a class="btn btn--ghost" href="#" id="waLink" data-wa>WhatsApp us <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><a class="logo" href="#top">Vivify Global Travels<b>.</b></a><p class="sm">Personalised international and African travel.</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#top">Home</a></li><li><a href="#destinations">Destinations</a></li><li><a href="#packages">Tours &amp; Packages</a></li><li><a href="#journal">Travel Journal</a></li><li><a href="#why">About Us</a></li></ul></div>
+      <div><h4>Popular</h4><ul id="fDest"></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Flights &amp; hotels</a></li><li><a href="#services">Holiday planning</a></li><li><a href="#services">Visa assistance</a></li><li><a href="#services">Corporate travel</a></li></ul></div>
+      <div>
+        <h4>Contact</h4>
+        <ul style="margin-bottom:26px"><li><a href="#" data-wa aria-label="Message Vivify Global Travels on WhatsApp">+234 809 133 5043</a></li><li><a href="mailto:vivifyglobaltravels@gmail.com">vivifyglobaltravels@gmail.com</a></li><li>No 12, Bamako Crecent, Wuse Zone 1, FCT Abuja.</li></ul>
+        <h4>Follow us</h4>
+        <ul class="socials" aria-label="Social profile placeholders">
+          <li><span class="social-placeholder" data-social="instagram" role="img" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.7" cy="6.7" r=".8"></circle></svg></span></li>
+          <li><span class="social-placeholder" data-social="facebook" role="img" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.8-.1-1.6-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8"></path></svg></span></li>
+          <li><span class="social-placeholder" data-social="tiktok" role="img" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11a3.5 3.5 0 1 1-3.5-3.5"></path><path d="M14 3c.4 2.8 2.2 4.4 5 4.8"></path></svg></span></li>
+          <li><span class="social-placeholder" data-social="x" role="img" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 18M20 3L4 21"></path></svg></span></li>
+          <li><span class="social-placeholder" data-social="youtube" role="img" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"></rect><path class="play" d="M10 9l5.5 3-5.5 3z"></path></svg></span></li>
+        </ul>
+        <h4>Newsletter</h4>
+        <form class="nl-form" id="nlForm" novalidate>
+          <label class="sr" for="nlEmail" style="position:absolute;left:-999px">Email address</label>
+          <input id="nlEmail" type="email" placeholder="Your email" autocomplete="email" required disabled>
+          <label class="nl-trap" aria-hidden="true">Leave this field empty<input id="nlWebsite" type="text" tabindex="-1" autocomplete="off"></label>
+          <button type="submit" disabled>Subscribe →</button>
+        </form>
+        <p class="msg" id="nlMsg" role="status">Enter your email and select Subscribe to join the newsletter. No confirmation email is sent.</p>
+      </div>
+    </div>
+    <div class="fbot"><span>© <span id="yr"></span> Vivify Global Travels. All rights reserved.</span><nav><a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a><a href="terms-and-conditions.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a></nav></div>
+    <div class="bigword" aria-hidden="true">Vivify Global Travels</div>
+  </div>
+</footer>
+
+<dialog id="planDlg" aria-labelledby="planT">
+  <div class="dlg">
+    <button class="x" id="planX" aria-label="Close">×</button>
+    <p class="label" style="margin-bottom:10px">Trip planning</p>
+    <h2 class="display" id="planT">Tell us <em>where.</em></h2>
+    <p style="opacity:.8">A specialist will follow up with a written proposal. This is an enquiry, not a booking, and no payment is taken.</p>
+    <form id="planForm" novalidate>
+      <div class="fg">
+        <div class="fld full"><label for="f_name">Full name *</label><input id="f_name" name="name" autocomplete="name" required><div class="err" data-for="name"></div></div>
+        <div class="fld"><label for="f_email">Email *</label><input id="f_email" name="email" type="email" autocomplete="email" required><div class="err" data-for="email"></div></div>
+        <div class="fld">
+          <label for="f_country">Phone / WhatsApp *</label>
+          <div class="phone-input">
+            <select id="f_country" name="country" aria-label="Country calling code">
+              <option value="+234" data-placeholder="801 234 5678">🇳🇬 Nigeria (+234)</option>
+              <option value="+1" data-placeholder="202 555 0123">🇺🇸 United States (+1)</option>
+              <option value="+44" data-placeholder="7700 900123">🇬🇧 United Kingdom (+44)</option>
+              <option value="+27" data-placeholder="71 123 4567">🇿🇦 South Africa (+27)</option>
+              <option value="+233" data-placeholder="24 123 4567">🇬🇭 Ghana (+233)</option>
+              <option value="+254" data-placeholder="712 345678">🇰🇪 Kenya (+254)</option>
+              <option value="+256" data-placeholder="712 345678">🇺🇬 Uganda (+256)</option>
+              <option value="+255" data-placeholder="712 345678">🇹🇿 Tanzania (+255)</option>
+              <option value="+250" data-placeholder="788 123456">🇷🇼 Rwanda (+250)</option>
+              <option value="+971" data-placeholder="50 123 4567">🇦🇪 United Arab Emirates (+971)</option>
+              <option value="+966" data-placeholder="50 123 4567">🇸🇦 Saudi Arabia (+966)</option>
+              <option value="+20" data-placeholder="101 234 5678">🇪🇬 Egypt (+20)</option>
+              <option value="+91" data-placeholder="98765 43210">🇮🇳 India (+91)</option>
+              <option value="+86" data-placeholder="138 0013 8000">🇨🇳 China (+86)</option>
+              <option value="+81" data-placeholder="90 1234 5678">🇯🇵 Japan (+81)</option>
+              <option value="+65" data-placeholder="8123 4567">🇸🇬 Singapore (+65)</option>
+              <option value="+61" data-placeholder="412 345 678">🇦🇺 Australia (+61)</option>
+              <option value="+64" data-placeholder="21 123 4567">🇳🇿 New Zealand (+64)</option>
+              <option value="+33" data-placeholder="6 12 34 56 78">🇫🇷 France (+33)</option>
+              <option value="+49" data-placeholder="1512 3456789">🇩🇪 Germany (+49)</option>
+              <option value="+39" data-placeholder="312 345 6789">🇮🇹 Italy (+39)</option>
+              <option value="+34" data-placeholder="612 345 678">🇪🇸 Spain (+34)</option>
+              <option value="+31" data-placeholder="6 12345678">🇳🇱 Netherlands (+31)</option>
+              <option value="+1" data-placeholder="416 555 0123">🇨🇦 Canada (+1)</option>
+            </select>
+            <input id="f_phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="801 234 5678" aria-label="Phone number">
+          </div>
+          <div class="err" data-for="phone"></div>
+        </div>
+        <div class="fld"><label for="f_from">Departure city</label><input id="f_from" name="from" placeholder="e.g. Lagos"></div>
+        <div class="fld"><label for="f_to">Preferred destination *</label><input id="f_to" name="to" required list="destList" placeholder="Search or enter a destination"><datalist id="destList"></datalist><div class="err" data-for="to"></div></div>
+        <div class="fld"><label for="f_dep">Departure date</label><input id="f_dep" name="dep" type="date"><div class="err" data-for="dep"></div></div>
+        <div class="fld"><label for="f_ret">Return date</label><input id="f_ret" name="ret" type="date"><div class="err" data-for="ret"></div></div>
+        <div class="fld"><label for="f_n">Travellers *</label><input id="f_n" name="n" type="number" min="1" max="50" value="2" required><div class="err" data-for="n"></div></div>
+        <div class="fld"><label for="f_type">Travel type</label><select id="f_type" name="type"><option>Leisure</option><option>Honeymoon</option><option>Family</option><option>Adventure</option><option>Luxury</option><option>Cultural</option><option>Corporate</option></select></div>
+        <div class="fld full"><label for="f_budget">Estimated budget</label><input id="f_budget" name="budget" placeholder="e.g. ₦3,000,000 or $4,000 total"></div>
+        <div class="fld full"><label for="f_msg">Additional requests</label><textarea id="f_msg" name="msg"></textarea></div>
+        <div class="fld full"><label style="text-transform:none;letter-spacing:0;font-weight:400;font-size:.85rem;display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="f_consent" name="consent" style="width:auto;margin-top:4px" required> <span>I agree that my details may be used to respond to this enquiry. *</span></label><div class="err" data-for="consent"></div></div>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <button class="btn btn--dark" type="submit">Submit enquiry <span class="arr">→</span></button>
+        <button class="btn" type="button" id="waSend" hidden data-wa>Send via WhatsApp <span class="arr">→</span></button>
+      </div>
+      <div class="status warn" id="planStatus" role="status" hidden></div>
+    </form>
+  </div>
+</dialog>
+
+<dialog id="packageDlg" class="package-dlg" aria-labelledby="packageTitle">
+  <div class="dlg">
+    <button class="x" id="packageX" aria-label="Close package details">×</button>
+    <p class="label" style="margin-bottom:10px">Package details</p>
+    <h2 class="display" id="packageTitle"></h2>
+    <p id="packageDestination" class="label"></p>
+    <div id="packageDetailBody"></div>
+    <div class="package-detail__actions">
+      <button class="btn btn--fill" type="button" id="packageEnquire">Enquire about this package <span class="arr">→</span></button>
+    </div>
+    <p class="package-detail__note">Demonstration content only. Package details, prices, and availability are samples and are not a live offer. Confirm the final itinerary and written quote with a travel specialist.</p>
+  </div>
+</dialog>
+
+<dialog id="journalDlg" class="journal-dlg" aria-labelledby="journalTitle">
+  <div class="dlg">
+    <button class="x" id="journalX" aria-label="Close article">×</button>
+    <p class="label" id="journalCategory" style="margin-bottom:10px"></p>
+    <h2 class="display" id="journalTitle"></h2>
+    <div class="ph journal-detail__image" id="journalImage"></div>
+    <div class="journal-detail__body" id="journalBody"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+/* ---------- CONFIG (fill these in) ---------- */
+var WHATSAPP_NUMBER = "2348091335043";
+var ENQUIRY_ENDPOINT = "";           // Supabase edge function / API route that stores + emails enquiries
+var NEWSLETTER_ENDPOINT = "https://nfwawieginpzkykajojr.supabase.co/functions/v1/subscribe-newsletter";
+var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_XMHBCp3COWhdC1KW_hjn-Q_TnS9bjwO";
+var SOCIAL_PROFILES = {
+  instagram:{label:"Instagram",url:""},
+  facebook:{label:"Facebook",url:""},
+  tiktok:{label:"TikTok",url:""},
+  x:{label:"X",url:""},
+  youtube:{label:"YouTube",url:""}
+};
+
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var U = function(id,w){return "https://images.unsplash.com/photo-"+id+"?auto=format&fit=crop&w="+(w||1200)+"&q=75";};
+var $ = function(s,c){return (c||document).querySelector(s);};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+var esc = function(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});};
+Object.keys(SOCIAL_PROFILES).forEach(function(platform){
+  var profile=SOCIAL_PROFILES[platform],icon=$('[data-social="'+platform+'"]');
+  if(!icon)throw new Error("Missing social icon placeholder for "+platform+".");
+  if(!profile.url)return;
+  if(!/^https:\/\/\S+$/i.test(profile.url))throw new Error(platform+" profile URL must use HTTPS.");
+  var link=document.createElement("a");
+  link.className=icon.className;link.href=profile.url;link.target="_blank";link.rel="noopener noreferrer";
+  link.setAttribute("aria-label","Visit "+profile.label+" profile");
+  link.innerHTML=icon.innerHTML;
+  icon.replaceWith(link);
+});
+
+/* ---------- DATA (demo) ---------- */
+var DEST = [
+ {n:"Paris",c:"France",r:"Europe",tags:"city culture romance europe",id:"1502602898657-3e91760cbb34",d:"Boulevards, bakeries and the long golden hour along the Seine."},
+ {n:"Dubai",c:"United Arab Emirates",r:"Middle East",tags:"city luxury shopping desert",id:"1512453979798-5ea266f8880c",d:"Record-setting skylines, desert dunes and a world-class stopover."},
+ {n:"London",c:"United Kingdom",r:"Europe",tags:"city culture business europe",id:"1513635269975-59663e0ac1ad",d:"Theatre, markets and centuries of history within one tube map."},
+ {n:"Cape Town",c:"South Africa",r:"Africa",tags:"africa coast adventure wine mountain",id:"1580060839134-75a5edca2e99",d:"Table Mountain, vineyards and two oceans meeting at the edge of Africa."},
+ {n:"Zanzibar",c:"Tanzania",r:"Africa",tags:"africa beach island honeymoon",id:"1586861635167-e5223aadc9fe",d:"Spice-scented Stone Town and powder-white beaches on the Indian Ocean."},
+ {n:"Maldives",c:"Maldives",r:"Indian Ocean",tags:"beach island luxury honeymoon",id:"1514282401047-d79a71a590e8",d:"Overwater villas, lagoon-clear water and total quiet."},
+ {n:"Bali",c:"Indonesia",r:"Asia",tags:"beach island culture wellness adventure",id:"1537996194471-e657df975ab4",d:"Rice terraces, temples and surf, all within an easy drive."},
+ {n:"New York",c:"United States",r:"North America",tags:"city culture business shopping",id:"1499092346589-b9b6be3e94b2",d:"An always-on skyline with a neighbourhood for every mood."}
+];
+var DESTINATION_SUGGESTIONS = [
+ ["Africa","Cairo, Egypt"],["Africa","Johannesburg, South Africa"],["Africa","Lagos, Nigeria"],
+ ["Africa","Marrakesh, Morocco"],["Africa","Nairobi, Kenya"],["Africa","Victoria Falls, Zimbabwe"],
+ ["Asia","Bali, Indonesia"],["Asia","Bangkok, Thailand"],["Asia","Hong Kong"],["Asia","Kyoto, Japan"],
+ ["Asia","Maldives"],["Asia","Phuket, Thailand"],["Asia","Seoul, South Korea"],["Asia","Singapore"],
+ ["Asia","Tokyo, Japan"],["Asia","Dubai, United Arab Emirates"],
+ ["Europe","Amsterdam, Netherlands"],["Europe","Barcelona, Spain"],["Europe","Istanbul, Türkiye"],
+ ["Europe","Lisbon, Portugal"],["Europe","London, United Kingdom"],["Europe","Paris, France"],
+ ["Europe","Rome, Italy"],["Europe","Santorini, Greece"],["Europe","Vienna, Austria"],
+ ["North America","Cancun, Mexico"],["North America","Los Angeles, United States"],
+ ["North America","New York, United States"],["North America","Toronto, Canada"],
+ ["North America","Vancouver, Canada"],["North America","Miami, United States"],
+ ["South America","Buenos Aires, Argentina"],["South America","Lima, Peru"],
+ ["South America","Rio de Janeiro, Brazil"],["South America","Santiago, Chile"],
+ ["South America","Cusco, Peru"],["South America","Galapagos Islands, Ecuador"],
+ ["Oceania","Auckland, New Zealand"],["Oceania","Melbourne, Australia"],["Oceania","Sydney, Australia"],
+ ["Oceania","Fiji"],["Oceania","Queenstown, New Zealand"],["Oceania","Bora Bora, French Polynesia"],
+ ["Antarctica","Antarctic Peninsula"],["Antarctica","South Shetland Islands"]
+];
+var XP = [
+ {t:"Luxury holidays",d:"Private transfers, standout suites and tables that are hard to book. Slow, effortless travel with every detail handled.",id:"1540541338287-41700207dee6"},
+ {t:"Adventure travel",d:"Safaris, summits and coastlines for people who want to feel the place, with trusted local guides and sensible safety planning.",id:"1501555088652-021faa106b9b"},
+ {t:"Honeymoon packages",d:"Quiet corners, thoughtful surprises and the right pace for the first trip of a marriage.",id:"1519741497674-611481863552"},
+ {t:"Family vacations",d:"Itineraries that work for grandparents and toddlers alike, with room to breathe and rooms that connect.",id:"1511895426328-dc8714191300"},
+ {t:"Cultural experiences",d:"Markets, kitchens, festivals and workshops that connect you with the people who live there.",id:"1533105079780-92b9be482077"},
+ {t:"Business & corporate travel",d:"Flights, hotels and ground transport for teams, with clear invoicing and one point of contact.",id:"1521737604893-d14cc237f11d"}
+];
+var PKG = [
+ {t:"Parisian Weekend Escape",dest:"Paris, France",cats:["international","luxury"],days:"4 days",pax:"2 travellers",inc:["Boutique hotel","Seine dinner cruise","Airport transfers"],id:"1499856871958-5b9627545d1a",overview:"A short city break with a boutique stay, airport transfers, and an evening cruise on the Seine. A sample for travellers looking for a relaxed first visit to Paris.",outline:["Day 1 — Arrive in Paris, transfer to your hotel, and settle in.","Day 2 — Explore the city at your own pace; optional visits can be arranged separately.","Day 3 — Enjoy the included Seine dinner cruise.","Day 4 — Check out and transfer to the airport."]},
+ {t:"Cape Winelands & Coast",dest:"Cape Town, South Africa",cats:["africa","adventure","international"],days:"7 days",pax:"2–6 travellers",inc:["Guided Cape Peninsula tour","Winelands lunch","Hotel breakfast"],id:"1580060839134-75a5edca2e99",overview:"A week based in Cape Town combining coastal scenery with a guided peninsula day and a Winelands lunch. Suitable for a small group wanting a mix of guided highlights and free time.",outline:["Day 1 — Arrive in Cape Town and check in.","Day 2 — Enjoy a free day to explore the city.","Day 3 — Take the guided Cape Peninsula tour.","Day 4 — Visit the Winelands for the included lunch.","Days 5–6 — Keep time open for optional activities or a slower pace.","Day 7 — Check out and depart."]},
+ {t:"Zanzibar Island Honeymoon",dest:"Zanzibar, Tanzania",cats:["africa","honeymoon","luxury"],days:"6 days",pax:"2 travellers",inc:["Beachfront villa","Stone Town tour","Sunset dhow cruise"],id:"1586861635167-e5223aadc9fe",overview:"A romantic island stay pairing a beachfront villa with a guided visit to Stone Town and a sunset dhow cruise. The outline leaves room to relax between planned experiences.",outline:["Day 1 — Arrive in Zanzibar and transfer to your beachfront stay.","Day 2 — Discover Stone Town with a local guide.","Day 3 — Enjoy a relaxed day by the coast.","Day 4 — Take the included sunset dhow cruise.","Day 5 — Free time for the beach or optional activities.","Day 6 — Check out and transfer for departure."]},
+ {t:"Maldives Overwater Retreat",dest:"Maldives",cats:["international","luxury","honeymoon"],days:"5 days",pax:"2 travellers",inc:["Overwater villa","Seaplane transfer","Half board"],id:"1514282401047-d79a71a590e8",overview:"A five-day island escape with an overwater villa, seaplane transfers, and half-board dining. Designed as a sample for couples seeking a restful resort stay.",outline:["Day 1 — Arrive in Malé and continue by the included seaplane transfer.","Day 2 — Settle into the villa and enjoy the resort.","Day 3 — Free day for swimming, relaxation, or optional excursions.","Day 4 — Another unhurried island day; activities depend on the resort.","Day 5 — Check out and transfer for departure."]},
+ {t:"Bali Family Adventure",dest:"Bali, Indonesia",cats:["international","family","adventure"],days:"9 days",pax:"4–6 travellers",inc:["Family villa","Volcano sunrise trek","Cooking class"],id:"1537996194471-e657df975ab4",overview:"A family-focused Bali stay with a villa base, a cooking class, and a volcano sunrise trek. The pace can be adapted to the ages and interests of the group.",outline:["Day 1 — Arrive in Bali and transfer to the family villa.","Day 2 — Settle in and explore nearby at an easy pace.","Day 3 — Join the included cooking class.","Days 4–5 — Free time for family-friendly activities or rest.","Day 6 — Take the volcano sunrise trek, subject to conditions and suitability.","Days 7–8 — Open days for the beach, local visits, or optional excursions.","Day 9 — Check out and depart."]},
+ {t:"Dubai Family Stopover",dest:"Dubai, UAE",cats:["international","family"],days:"5 days",pax:"3–5 travellers",inc:["Family suite","Desert safari","Theme park tickets"],id:"1512453979798-5ea266f8880c",overview:"A family stopover combining a family suite with a desert safari and theme park tickets. A compact sample itinerary with time for rest between activities.",outline:["Day 1 — Arrive in Dubai and check in to the family suite.","Day 2 — Visit a theme park using the included tickets.","Day 3 — Enjoy the included desert safari; check age and activity requirements.","Day 4 — Free time for the city or an optional activity.","Day 5 — Check out and depart."]}
+];
+var CATS = [["all","All packages"],["international","International"],["africa","Africa"],["luxury","Luxury"],["adventure","Adventure"],["family","Family"],["honeymoon","Honeymoon"]];
+var SVC = [
+ ["Flight reservations","Fares compared across carriers, with clear fare rules explained before you pay."],
+ ["Hotel reservations","Stays matched to your style and budget, from boutique guesthouses to resorts."],
+ ["Holiday planning","End-to-end itineraries built around your dates, interests and group."],
+ ["Group tours","Hosted trips for families, friends, churches, schools and clubs."],
+ ["Visa application assistance","Document checklists and appointment support. Decisions rest with the authorities."],
+ ["Airport transfers","Pre-arranged pick-ups so you arrive without negotiating."],
+ ["Corporate travel management","Booking, policy and reporting for teams that travel often."]
+];
+var JOU = [
+ {c:"Inspiration",t:"10 Incredible Destinations to Visit",id:"1488646953014-85cb44e25828",body:["Great journeys begin with a clear feeling: slow mornings, thrilling landscapes, remarkable food or time to reconnect. Use that feeling to narrow the destination rather than starting with a list.","From romantic European cities and Indian Ocean islands to the dramatic coastlines of Africa, the right destination will fit your travel pace, season and budget. Ask a specialist to help compare a few shortlists before you commit."]},
+ {c:"Guides",t:"Planning Your First International Trip",id:"1436491865332-7a61a109cc05",body:["Start with dates, budget and the documents needed for your chosen destination. Confirm passport validity, visa requirements and any transit rules early, before booking flights or hotels.","Build an itinerary with one main experience each day and leave room for rest. Keep copies of confirmations, share emergency details with family and arrange airport transfers before arrival."]},
+ {c:"Africa",t:"The Ultimate African Travel Experience",id:"1516426122078-c23e76319801",body:["Africa rewards travellers who allow enough time to settle into each place. Pair a city or cultural stay with a wildlife, coastal or countryside experience for a fuller journey.","Choose experienced local guides, understand seasonal weather and confirm activity suitability before you travel. The best itineraries balance discovery with comfortable travel days and dependable stays."]},
+ {c:"Nigerian travellers",t:"Travel Tips for Nigerians",id:"1569154941061-e231b4725ef1",body:["Check passport validity, visas and entry conditions with the relevant embassy or official border authority for every country on your route. Rules can change, including requirements for transit passengers.","Keep travel documents organised, allow realistic time for airports and confirm the payment options accepted by airlines and hotels before departure. A written itinerary and local support contact will make the trip easier."]},
+ {c:"Honeymoons",t:"How to Plan a Memorable Honeymoon",id:"1519225421980-715cb0215aed",body:["A memorable honeymoon should reflect both travellers, not simply follow a popular checklist. Decide together whether you want adventure, rest, luxury or a mix of all three.","Choose a realistic length, reserve a few special meals or experiences and leave unscheduled time. A dedicated travel specialist can coordinate the details while keeping the trip flexible."]}
+];
+
+/* ---------- helpers ---------- */
+function img(id,w,alt,lazy){return '<img '+(lazy===false?'':'loading="lazy" ')+'decoding="async" src="'+U(id,w)+'" alt="'+esc(alt)+'">';}
+document.addEventListener("error",function(e){
+  var t=e.target; if(t&&t.tagName==="IMG"){var p=t.closest(".ph"); if(p){p.classList.add("noimg");}}
+},true);
+
+/* ---------- render destinations ---------- */
+var dgrid=$("#dgrid");
+dgrid.innerHTML = DEST.map(function(x,i){
+  return '<a class="dcard c'+(i+1)+' rv" href="#packages" data-s="'+esc((x.n+" "+x.c+" "+x.r+" "+x.tags).toLowerCase())+'" data-pk="'+esc(x.n)+'">'+
+   '<span class="num">0'+(i+1)+'</span><div class="ph" data-alt="'+esc(x.n)+'">'+img(x.id,1000,x.n+", "+x.c)+'</div>'+
+   '<div class="meta"><div><h3>'+esc(x.n)+'</h3><p>'+esc(x.d)+'</p></div><span class="go">Explore</span></div>'+
+   '<span class="label" style="display:block;margin-top:6px;opacity:.65">'+esc(x.c)+'</span></a>';
+}).join("");
+var dcards=$$(".dcard",dgrid), dcount=$("#dcount"), dempty=$("#dempty");
+function filterDest(){
+  var q=$("#dsearch").value.trim().toLowerCase(), n=0;
+  dcards.forEach(function(c){var m=!q||c.dataset.s.indexOf(q)>-1;c.hidden=!m;if(m)n++;});
+  dcount.textContent=n+" of "+dcards.length+" destinations";
+  dempty.hidden=n>0;
+  if(q){dcards.forEach(function(c){c.classList.add("in");});}
+}
+$("#dsearch").addEventListener("input",filterDest); filterDest();
+dcards.forEach(function(c){c.addEventListener("click",function(){
+  var k=c.dataset.pk.toLowerCase(); var first=$$(".pcard").filter(function(p){return p.dataset.dest.toLowerCase().indexOf(k)>-1;});
+  /* demo behaviour: jump to packages; reset filter */
+  setChip("all");
+});});
+
+/* ---------- experiences ---------- */
+var xpl=$("#xpList"), xpi=$("#xpImgs");
+xpl.innerHTML=XP.map(function(x,i){return '<li class="'+(i===0?"on":"")+'"><button aria-expanded="'+(i===0)+'" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><span class="t">'+esc(x.t)+'</span><span class="plus" aria-hidden="true">+</span></button><div class="desc"><div><p>'+esc(x.d)+'</p></div></div></li>';}).join("");
+xpi.innerHTML=XP.map(function(x,i){return '<img '+(i===0?'class="on" ':'loading="lazy" ')+'decoding="async" src="'+U(x.id,1000)+'" alt="'+esc(x.t)+'">';}).join("");
+function setXp(i){
+  $$("li",xpl).forEach(function(li,j){li.classList.toggle("on",j===i);$("button",li).setAttribute("aria-expanded",j===i);});
+  $$("img",xpi).forEach(function(im,j){im.classList.toggle("on",j===i);});
+  $("#xpCap").textContent=XP[i].t;
+}
+xpl.addEventListener("click",function(e){var b=e.target.closest("button");if(b)setXp(+b.dataset.i);});
+xpl.addEventListener("mouseover",function(e){if(window.matchMedia("(hover:hover)").matches){var b=e.target.closest("button");if(b)setXp(+b.dataset.i);}});
+
+/* ---------- packages ---------- */
+var chips=$("#chips"), pgrid=$("#pgrid");
+chips.innerHTML=CATS.map(function(c,i){return '<button class="chip" data-c="'+c[0]+'" aria-pressed="'+(i===0)+'">'+c[1]+'</button>';}).join("");
+pgrid.innerHTML=PKG.map(function(p,i){
+  return '<article class="pcard rv" data-dest="'+esc(p.dest)+'" data-cats="'+p.cats.join(" ")+'" style="--d:'+(i%3)*0.08+'s">'+
+  '<div class="ph" data-alt="'+esc(p.dest)+'">'+img(p.id,900,p.dest)+'</div><div class="body">'+
+  '<div class="top"><span class="label" style="opacity:.7">'+esc(p.dest)+'</span><span class="demo">Featured</span></div>'+
+  '<h3>'+esc(p.t)+'</h3>'+
+  '<div class="facts"><span><b>'+esc(p.days)+'</b></span><span>'+esc(p.pax)+'</span><span><b>Contact for current rates</b></span></div>'+
+  '<ul>'+p.inc.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>'+
+  '<div class="act"><button class="btn btn--dark" type="button" data-detail="'+i+'" aria-haspopup="dialog">View package</button><button class="btn" data-plan data-dest="'+esc(p.dest)+'">Enquire now</button></div></div></article>';
+}).join("");
+function setChip(c){
+  $$(".chip",chips).forEach(function(b){b.setAttribute("aria-pressed",b.dataset.c===c);});
+  var n=0;$$(".pcard",pgrid).forEach(function(p){var m=c==="all"||p.dataset.cats.split(" ").indexOf(c)>-1;p.hidden=!m;if(m){n++;p.classList.add("in");}});
+  $("#pempty").hidden=n>0;
+}
+chips.addEventListener("click",function(e){var b=e.target.closest(".chip");if(b)setChip(b.dataset.c);});
+var packageDlg=$("#packageDlg"), packageTitle=$("#packageTitle"), packageDestination=$("#packageDestination"), packageDetailBody=$("#packageDetailBody"), activePackage=null;
+function openPackage(p){
+  if(typeof packageDlg.showModal!=="function"){alert("Your browser does not support this dialog. Please use a current browser.");return;}
+  activePackage=p;
+  packageTitle.textContent=p.t;
+  packageDestination.textContent=p.dest;
+  packageDetailBody.innerHTML='<div class="ph package-detail__image" data-alt="'+esc(p.dest)+'">'+img(p.id,1400,p.dest,false)+'</div>'+
+    '<div class="package-detail__facts"><span><strong>Duration:</strong> '+esc(p.days)+'</span><span><strong>Group:</strong> '+esc(p.pax)+'</span><span><strong>Rates:</strong> Contact us for current rates</span></div>'+
+    '<p style="margin-top:20px">'+esc(p.overview)+'</p>'+
+    '<div class="package-detail__columns"><div><h3>Included</h3><ul class="package-detail__includes">'+p.inc.map(function(item){return '<li>'+esc(item)+'</li>';}).join("")+'</ul></div>'+
+    '<div><h3>Sample itinerary</h3><ul class="package-detail__itinerary">'+p.outline.map(function(item){return '<li>'+esc(item)+'</li>';}).join("")+'</ul></div></div>';
+  packageDlg.showModal();
+}
+pgrid.addEventListener("click",function(e){
+  var a=e.target.closest("[data-detail]");
+  if(a){
+    var p=PKG[Number(a.dataset.detail)];
+    if(!p)throw new Error("Package details could not be found.");
+    openPackage(p);
+  }
+});
+$("#packageX").addEventListener("click",function(){packageDlg.close();});
+packageDlg.addEventListener("click",function(e){if(e.target===packageDlg)packageDlg.close();});
+$("#packageEnquire").addEventListener("click",function(){
+  if(!activePackage)throw new Error("No package is selected for this enquiry.");
+  var p=activePackage;
+  packageDlg.close();
+  openPlan(p.dest,p.t);
+});
+
+/* ---------- services, journal, footer ---------- */
+$("#svcList").innerHTML=SVC.map(function(s,i){return '<li class="rv"><span>0'+(i+1)+'</span><div><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div></li>';}).join("");
+$("#jgrid").innerHTML=JOU.slice(0,3).map(function(j,i){return '<article class="jcard rv"><button type="button" data-journal="'+i+'" aria-label="Read '+esc(j.t)+'" aria-haspopup="dialog" style="width:100%;text-align:left"><div class="ph" data-alt="'+esc(j.t)+'">'+img(j.id,1000,j.t)+'</div><p class="label cat">'+esc(j.c)+'</p><h3>'+esc(j.t)+'</h3><span class="link">Read more →</span></button></article>';}).join("")+
+  '<article class="jcard jmore rv"><div style="border-top:1px solid var(--ink);padding-top:18px"><p class="label cat" style="margin-top:0">More from the journal</p>'+JOU.slice(3).map(function(j,i){var n=i+3;return '<button type="button" data-journal="'+n+'" aria-haspopup="dialog" style="display:flex;width:100%;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-family:var(--serif);font-size:1.4rem;text-align:left"><span>'+esc(j.t)+'</span><span class="label" style="align-self:center;white-space:nowrap">'+esc(j.c)+'</span></button>';}).join("")+'</div></article>';
+var journalDlg=$("#journalDlg"), journalTitle=$("#journalTitle"), journalCategory=$("#journalCategory"), journalImage=$("#journalImage"), journalBody=$("#journalBody");
+function openJournal(index){
+  var j=JOU[index];
+  if(!j)throw new Error("Journal article could not be found.");
+  if(typeof journalDlg.showModal!=="function"){alert("Your browser does not support this dialog. Please use a current browser.");return;}
+  journalTitle.textContent=j.t;
+  journalCategory.textContent=j.c;
+  journalImage.innerHTML=img(j.id,1400,j.t,false);
+  journalBody.innerHTML=j.body.map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+  journalDlg.showModal();
+}
+$("#jgrid").addEventListener("click",function(e){
+  var b=e.target.closest("[data-journal]");
+  if(b)openJournal(Number(b.dataset.journal));
+});
+$("#journalX").addEventListener("click",function(){journalDlg.close();});
+journalDlg.addEventListener("click",function(e){if(e.target===journalDlg)journalDlg.close();});
+$("#fDest").innerHTML=DEST.slice(0,5).map(function(d){return '<li><a href="#destinations">'+esc(d.n)+'</a></li>';}).join("");
+var destinationOptions=DEST.map(function(d){return [d.r,d.n+", "+d.c];}).concat(DESTINATION_SUGGESTIONS);
+var destinationSeen={};
+$("#destList").innerHTML=destinationOptions.map(function(d){
+  var value=d[1];
+  if(destinationSeen[value.toLowerCase()])return "";
+  destinationSeen[value.toLowerCase()]=true;
+  return '<option value="'+esc(value)+'" label="'+esc(d[0])+'">';
+}).join("");
+$("#yr").textContent=new Date().getFullYear();
+
+/* ---------- nav ---------- */
+var nav=$("#nav"), drawer=$("#drawer"), burger=$("#burger");
+function onScroll(){
+  var y=window.scrollY; nav.classList.toggle("solid",y>60);
+  if(!reduce){var h=$("#heroPh"); if(y<window.innerHeight*1.2){h.style.transform="translateY("+(y*.18)+"px)";}}
+}
+window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+function setDrawer(o){drawer.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);drawer.setAttribute("aria-hidden",!o);document.body.style.overflow=o?"hidden":"";nav.classList.toggle("solid",o?false:window.scrollY>60);nav.style.color=o?"var(--ivory)":"";}
+burger.addEventListener("click",function(){setDrawer(!drawer.classList.contains("open"));});
+$$("a",drawer).forEach(function(a){a.addEventListener("click",function(){setDrawer(false);});});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")setDrawer(false);});
+var links=$$("a.nl"), secs=links.map(function(a){return $(a.getAttribute("href"));});
+var spy=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id);});}});},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(function(s){if(s)spy.observe(s);});
+
+/* ---------- reveal ---------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+$$(".rv").forEach(function(el){io.observe(el);});
+requestAnimationFrame(function(){$$(".hero .mask").forEach(function(m){m.classList.add("in");});});
+
+/* ---------- WhatsApp ---------- */
+function waUrl(text){return "https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text);}
+$$("[data-wa]").forEach(function(a){a.addEventListener("click",function(e){
+  if(!WHATSAPP_NUMBER){e.preventDefault();showStatus("WhatsApp is not connected yet. Set WHATSAPP_NUMBER in the script (digits only, with country code).");return;}
+  if(a.id==="waSend"){e.preventDefault();window.open(waUrl(summary()),"_blank","noopener");}
+  else{e.preventDefault();window.open(waUrl("Hello, I would like to plan a trip."),"_blank","noopener");}
+});});
+
+/* ---------- plan dialog + form ---------- */
+var dlg=$("#planDlg"), form=$("#planForm"), st=$("#planStatus");
+function showStatus(t){ if(!dlg.open){dlg.showModal();} st.hidden=false; st.textContent=t; }
+function openPlan(dest,packageName){
+  if(typeof dlg.showModal!=="function"){alert("Your browser does not support this dialog. Please use a current browser.");return;}
+  setDrawer(false);
+  st.hidden=true; dlg.showModal();
+  if(dest){$("#f_to").value=dest;}
+  if(packageName){$("#f_msg").value="I am interested in the "+packageName+" package.";}
+}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-plan]");if(b){e.preventDefault();openPlan(b.dataset.dest);}});
+$("#planX").addEventListener("click",function(){dlg.close();});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close();});
+function setErr(n,m){var f=form.elements[n],er=$('[data-for="'+n+'"]',form);if(er)er.textContent=m||"";if(f){f.setAttribute("aria-invalid",m?"true":"false");}}
+var countrySelect=form.elements.country, phoneInput=form.elements.phone;
+function updatePhonePlaceholder(){
+  var selected=countrySelect.options[countrySelect.selectedIndex];
+  phoneInput.placeholder=selected.dataset.placeholder||"Enter local phone number";
+}
+countrySelect.addEventListener("change",updatePhonePlaceholder);
+updatePhonePlaceholder();
+function internationalPhone(){
+  var local=phoneInput.value.trim().replace(/[^\d]/g,"");
+  return local?countrySelect.value+" "+local:"";
+}
+function validate(){
+  var v=form.elements,ok=true,first=null;
+  function bad(n,m){setErr(n,m);if(m){ok=false;if(!first)first=v[n];}}
+  bad("name",v.name.value.trim().length<2?"Please enter your full name.":"");
+  bad("email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.value.trim())?"":"Enter a valid email address.");
+  var phoneDigits=v.phone.value.replace(/[^\d]/g,"");
+  bad("phone",phoneDigits.length>=7&&phoneDigits.length<=15?"":"Enter a valid phone number for the selected country.");
+  bad("to",v.to.value.trim().length<2?"Tell us where you would like to go.":"");
+  var n=+v.n.value; bad("n",(!n||n<1||n>50)?"Enter 1 to 50 travellers.":"");
+  var today=new Date().toISOString().slice(0,10);
+  bad("dep",v.dep.value&&v.dep.value<today?"Departure date is in the past.":"");
+  bad("ret",v.ret.value&&v.dep.value&&v.ret.value<v.dep.value?"Return must be after departure.":"");
+  bad("consent",v.consent.checked?"":"Please tick to continue.");
+  if(first)first.focus(); return ok;
+}
+function summary(){var v=form.elements;return ["Trip enquiry","Name: "+v.name.value,"Email: "+v.email.value,"Phone: "+internationalPhone(),"From: "+(v.from.value||"-"),"To: "+v.to.value,"Depart: "+(v.dep.value||"-"),"Return: "+(v.ret.value||"-"),"Travellers: "+v.n.value,"Type: "+v.type.value,"Budget: "+(v.budget.value||"-"),"Notes: "+(v.msg.value||"-")].join("\n");}
+form.addEventListener("submit",function(e){
+  e.preventDefault(); if(!validate())return;
+  $("#waSend").hidden=false;
+  if(!ENQUIRY_ENDPOINT){
+    st.hidden=false;
+    st.textContent="Your details are valid, but nothing has been sent. The enquiry backend is not connected yet: set ENQUIRY_ENDPOINT to a Supabase edge function or API route that stores the enquiry and emails the agency."+(WHATSAPP_NUMBER?" You can send it via WhatsApp instead.":" WhatsApp is not connected either.");
+    return;
+  }
+  var btn=$('button[type=submit]',form); btn.disabled=true; st.hidden=false; st.textContent="Sending…";
+  var v=form.elements, payload={name:v.name.value,email:v.email.value,phone:internationalPhone(),country:countrySelect.options[countrySelect.selectedIndex].text,from:v.from.value,to:v.to.value,dep:v.dep.value,ret:v.ret.value,travellers:v.n.value,type:v.type.value,budget:v.budget.value,message:v.msg.value};
+  fetch(ENQUIRY_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+   .then(function(r){if(!r.ok)throw new Error(r.status);st.textContent="Thank you. Your enquiry has been received and a specialist will be in touch.";form.reset();})
+   .catch(function(){st.textContent="Something went wrong and your enquiry was not sent. Please try again or contact us on WhatsApp.";})
+   .finally(function(){btn.disabled=false;});
+});
+form.addEventListener("input",function(e){if(e.target.name)setErr(e.target.name,"");});
+
+/* ---------- newsletter ---------- */
+var nlForm=$("#nlForm"), nlEmail=$("#nlEmail"), nlMsg=$("#nlMsg"), nlWebsite=$("#nlWebsite");
+var nlButton=nlForm.querySelector("button");
+var newsletterReady=Boolean(NEWSLETTER_ENDPOINT&&SUPABASE_PUBLISHABLE_KEY);
+nlEmail.disabled=!newsletterReady;
+nlButton.disabled=!newsletterReady;
+nlMsg.textContent=newsletterReady?"Enter your email and select Subscribe to join the newsletter. No confirmation email is sent.":"Newsletter signups are not active yet. Please check back soon.";
+nlForm.addEventListener("submit",function(e){
+  e.preventDefault(); var em=nlEmail.value.trim(), m=nlMsg;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.textContent="Please enter a valid email address.";return;}
+  if(!newsletterReady){m.textContent="Newsletter signup is not connected yet. Please check back soon.";return;}
+  if(nlWebsite.value){m.textContent="Thanks for your interest.";return;}
+  nlButton.disabled=true;
+  m.textContent="Adding you to the newsletter…";
+  fetch(NEWSLETTER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({email:em,website:nlWebsite.value})})
+   .then(function(r){if(!r.ok)throw new Error("Newsletter signup failed with status "+r.status);return r.json();})
+   .then(function(){m.textContent="You’re subscribed to the newsletter.";nlEmail.value="";})
+   .catch(function(){m.textContent="Could not complete signup right now. Please try again later.";})
+   .then(function(){nlButton.disabled=false;});
+});
+})();
+</script>
+</body>
+</html>
